@@ -1,7 +1,12 @@
+import { AuthProvider } from "./providers/AuthProvider"
 import AppRouter from "./routing"
 
 const App = () => {
-  return <AppRouter />
+  return (
+    <AuthProvider>
+      <AppRouter />
+    </AuthProvider>
+  )
 }
 
 export default App
