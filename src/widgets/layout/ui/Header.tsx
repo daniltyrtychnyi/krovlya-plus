@@ -72,10 +72,6 @@ const Header = ({ onMenuClick }: HeaderProps) => {
           )}
         </div>
 
-        <span className="hidden text-sm text-slate-400 xl:block">
-          Система складского учёта
-        </span>
-
         <Button
           variant="secondary"
           onClick={handleSignOut}
