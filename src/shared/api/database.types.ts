@@ -72,7 +72,7 @@ export type Database = {
         Row: {
           id: string
           product_id: string
-          movement_type: string
+          movement_type: 'receipt' | 'issue' | 'write_off'
           quantity: number
           reason: string | null
           created_at: string
@@ -80,7 +80,7 @@ export type Database = {
         Insert: {
           id?: string
           product_id: string
-          movement_type: string
+          movement_type: 'receipt' | 'issue' | 'write_off'
           quantity: number
           reason?: string | null
           created_at?: string
@@ -88,7 +88,7 @@ export type Database = {
         Update: {
           id?: string
           product_id?: string
-          movement_type?: string
+          movement_type?: 'receipt' | 'issue' | 'write_off'
           quantity?: number
           reason?: string | null
           created_at?: string
@@ -121,7 +121,24 @@ export type Database = {
       }
     }
 
-    Functions: Record<string, never>
+    Functions: {
+      create_stock_movement: {
+        Args: {
+          p_product_id: string
+          p_movement_type: 'receipt' | 'issue' | 'write_off'
+          p_quantity: number
+          p_reason?: string | null
+        }
+        Returns: {
+          id: string
+          product_id: string
+          movement_type: 'receipt' | 'issue' | 'write_off'
+          quantity: number
+          reason: string | null
+          created_at: string
+        }
+      }
+    }
     Enums: Record<string, never>
     CompositeTypes: Record<string, never>
   }

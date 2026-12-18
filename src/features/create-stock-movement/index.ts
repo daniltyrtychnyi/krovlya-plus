@@ -1,0 +1,1 @@
+export { default as StockMovementForm } from './ui/StockMovementForm'
