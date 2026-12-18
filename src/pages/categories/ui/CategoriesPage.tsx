@@ -1,18 +1,17 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { getCategories, createCategory, updateCategory, deleteCategory } from '@/entities/category'
+import { useCategories, createCategory, updateCategory, deleteCategory } from '@/entities/category'
+import type { Category } from '@/entities/category'
 import Input from '@/shared/ui/input'
 import Button from '@/shared/ui/button'
 
-interface Category {
-    id: string
-    name: string
-    created_at: string
-}
-
 const CategoriesPage = () => {
-    const [categories, setCategories] = useState<Category[]>([])
-    const [isLoading, setIsLoading] = useState(true)
+    const {
+        categories,
+        setCategories,
+        isLoading,
+        error: categoriesError,
+    } = useCategories()
     const [error, setError] = useState('')
 
     const [name, setName] = useState('')
@@ -20,21 +19,6 @@ const CategoriesPage = () => {
 
     const [editingId, setEditingId] = useState<string | null>(null)
     const [editingName, setEditingName] = useState('')
-
-    useEffect(() => {
-        const fetchCategories = async () => {
-            try {
-                const data = await getCategories()
-                setCategories(data)
-            } catch {
-                setError('Не удалось загрузить категории.')
-            } finally {
-                setIsLoading(false)
-            }
-        }
-
-        fetchCategories()
-    }, [])
 
     const handleCreateCategory = async (
         event: FormEvent<HTMLFormElement>
@@ -125,6 +109,12 @@ const CategoriesPage = () => {
             <h1 className="mb-6 text-2xl font-semibold">
                 Категории товаров
             </h1>
+
+            {categoriesError && (
+                <p className="mb-4 text-sm text-red-400">
+                    {categoriesError}
+                </p>
+            )}
 
             {error && (
                 <p className="mb-4 text-sm text-red-400">
