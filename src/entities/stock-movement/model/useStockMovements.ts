@@ -31,7 +31,7 @@ export const useStockMovements = () => {
     }, [])
 
     useEffect(() => {
-        void refetch()
+        refetch()
     }, [refetch])
 
     return {
